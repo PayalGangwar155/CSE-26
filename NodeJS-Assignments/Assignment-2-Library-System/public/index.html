@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Library Management System</h1>
+    <p id="count"></p>
+  </header>
+  <main>
+    <form id="form">
+      <h2 id="formTitle">Add a book</h2>
+      <label>Title <input id="title" required></label>
+      <label>Author <input id="author" required></label>
+      <label>Year <input id="year" type="number" min="1" required></label>
+      <label class="check"><input id="available" type="checkbox" checked> Available to borrow</label>
+      <button id="save">Add book</button>
+      <button type="button" id="cancel" hidden>Cancel</button>
+      <p id="message" role="status"></p>
+    </form>
+    <section>
+      <input id="search" type="search" placeholder="Search by title or author" aria-label="Search books">
+      <ul id="list"></ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
