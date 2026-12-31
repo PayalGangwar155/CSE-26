@@ -1,0 +1,25 @@
+query Search {
+  searchTrains(source: "New Delhi", destination: "Lucknow") { id name availableSeats }
+}
+
+mutation Book {
+  bookTicket(input: { trainId: "1", passengerName: "Amit", age: 21, seatClass: AC_3 }) {
+    pnr status seatClass train { name availableSeats } passenger { name }
+  }
+}
+
+# Replace PASTE_PNR with the PNR returned by Book
+query Status {
+  bookingByPNR(pnr: "PASTE_PNR") {
+    status train { name } passenger { name bookings { pnr status } }
+  }
+}
+
+mutation Cancel {
+  cancelTicket(pnr: "PASTE_PNR") { status train { availableSeats } }
+}
+
+# Train 3 has no seats, so this returns the custom error
+mutation NoSeats {
+  bookTicket(input: { trainId: "3", passengerName: "Neha", age: 22, seatClass: SLEEPER }) { pnr }
+}
