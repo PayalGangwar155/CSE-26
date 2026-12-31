@@ -1,0 +1,7 @@
+{
+  "name": "exp07-mongo-setup",
+  "version": "1.0.0",
+  "main": "setup.js",
+  "scripts": { "start": "node setup.js" },
+  "dependencies": { "mongodb": "^6.10.0" }
+}
